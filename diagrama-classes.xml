@@ -1,0 +1,480 @@
+<mxfile host="app.diagrams.net" modified="2025-11-28T00:00:00.000Z" agent="5.0" version="21.0.0" etag="diagrama-classes-v3.1" type="device">
+  <diagram name="Diagrama de Classes - Sistema de Agendamento" id="diagrama-classes-v3.1">
+    <mxGraphModel dx="1422" dy="794" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="2000" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        
+        <!-- ============================================ -->
+        <!-- MODEL (Entidades) -->
+        <!-- ============================================ -->
+        
+        <!-- Usuario -->
+        <mxCell id="usuario" value="&lt;&lt;Model&gt;&gt;&#xa;Usuario" style="swimlane;fontStyle=1;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="80" y="80" width="200" height="240" as="geometry" />
+        </mxCell>
+        <mxCell id="usuario-attrs" value="- id: int&#xa;- nome: String&#xa;- email: String&#xa;- senha: String&#xa;- tipo: String (ADM/AUTONOMO/CLIENTE)&#xa;- endereco: String&#xa;- fotoUrl: String (foto_base64)&#xa;- dataCadastro: Timestamp" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;fontStyle=0" vertex="1" parent="usuario">
+          <mxGeometry y="30" width="200" height="150" as="geometry" />
+        </mxCell>
+        <mxCell id="usuario-methods" value="+ getId(): int&#xa;+ getNome(): String&#xa;+ getEmail(): String&#xa;+ getTipo(): String&#xa;+ isAdm(): boolean&#xa;+ isAutonomo(): boolean&#xa;+ isCliente(): boolean" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;fontStyle=0" vertex="1" parent="usuario">
+          <mxGeometry y="180" width="200" height="60" as="geometry" />
+        </mxCell>
+        
+        <!-- Servico -->
+        <mxCell id="servico" value="&lt;&lt;Model&gt;&gt;&#xa;Servico" style="swimlane;fontStyle=1;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="380" y="80" width="200" height="240" as="geometry" />
+        </mxCell>
+        <mxCell id="servico-attrs" value="- id: int&#xa;- titulo: String&#xa;- descricao: String&#xa;- preco: BigDecimal&#xa;- categoria: String&#xa;- horarioInicio: Time&#xa;- horarioFim: Time&#xa;- duracaoMinutos: int&#xa;- autonomoId: int&#xa;- dataCadastro: Timestamp" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;fontStyle=0" vertex="1" parent="servico">
+          <mxGeometry y="30" width="200" height="150" as="geometry" />
+        </mxCell>
+        <mxCell id="servico-methods" value="+ getId(): int&#xa;+ getTitulo(): String&#xa;+ getPreco(): BigDecimal&#xa;+ getAutonomoId(): int" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;fontStyle=0" vertex="1" parent="servico">
+          <mxGeometry y="180" width="200" height="60" as="geometry" />
+        </mxCell>
+        
+        <!-- Agendamento -->
+        <mxCell id="agendamento" value="&lt;&lt;Model&gt;&gt;&#xa;Agendamento" style="swimlane;fontStyle=1;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="680" y="80" width="200" height="240" as="geometry" />
+        </mxCell>
+        <mxCell id="agendamento-attrs" value="- id: int&#xa;- clienteId: int&#xa;- servicoId: int&#xa;- dataHora: Timestamp&#xa;- status: String (PENDENTE/CONFIRMADO/CANCELADO)&#xa;- dataSolicitacao: Timestamp" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;fontStyle=0" vertex="1" parent="agendamento">
+          <mxGeometry y="30" width="200" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="agendamento-methods" value="+ getId(): int&#xa;+ getClienteId(): int&#xa;+ getServicoId(): int&#xa;+ getStatus(): String" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;fontStyle=0" vertex="1" parent="agendamento">
+          <mxGeometry y="150" width="200" height="90" as="geometry" />
+        </mxCell>
+        
+        <!-- Avaliacao -->
+        <mxCell id="avaliacao" value="&lt;&lt;Model&gt;&gt;&#xa;Avaliacao" style="swimlane;fontStyle=1;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+          <mxGeometry x="980" y="80" width="200" height="240" as="geometry" />
+        </mxCell>
+        <mxCell id="avaliacao-attrs" value="- id: int&#xa;- agendamentoId: int&#xa;- clienteId: int&#xa;- servicoId: int&#xa;- nota: int (1-5)&#xa;- comentario: String&#xa;- dataAvaliacao: Timestamp" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;fontStyle=0" vertex="1" parent="avaliacao">
+          <mxGeometry y="30" width="200" height="150" as="geometry" />
+        </mxCell>
+        <mxCell id="avaliacao-methods" value="+ getId(): int&#xa;+ getNota(): int&#xa;+ getComentario(): String" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;fontStyle=0" vertex="1" parent="avaliacao">
+          <mxGeometry y="180" width="200" height="60" as="geometry" />
+        </mxCell>
+        
+        <!-- ============================================ -->
+        <!-- DAO (Data Access Objects) -->
+        <!-- ============================================ -->
+        
+        <!-- Conexao -->
+        <mxCell id="conexao" value="&lt;&lt;DAO&gt;&gt;&#xa;Conexao" style="swimlane;fontStyle=1;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+          <mxGeometry x="80" y="400" width="200" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="conexao-methods" value="+ getConnection(): Connection (static)" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;fontStyle=0" vertex="1" parent="conexao">
+          <mxGeometry y="30" width="200" height="70" as="geometry" />
+        </mxCell>
+        
+        <!-- UsuarioDAO -->
+        <mxCell id="usuarioDAO" value="&lt;&lt;DAO&gt;&gt;&#xa;UsuarioDAO" style="swimlane;fontStyle=1;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+          <mxGeometry x="380" y="400" width="200" height="180" as="geometry" />
+        </mxCell>
+        <mxCell id="usuarioDAO-methods" value="+ cadastrar(Usuario): void&#xa;+ buscarPorEmail(String): Usuario&#xa;+ buscarPorId(int): Usuario&#xa;+ listarTodos(): List&lt;Usuario&gt;&#xa;+ atualizar(Usuario): void&#xa;+ excluir(int): void" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;fontStyle=0" vertex="1" parent="usuarioDAO">
+          <mxGeometry y="30" width="200" height="150" as="geometry" />
+        </mxCell>
+        
+        <!-- ServicoDAO -->
+        <mxCell id="servicoDAO" value="&lt;&lt;DAO&gt;&gt;&#xa;ServicoDAO" style="swimlane;fontStyle=1;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+          <mxGeometry x="680" y="400" width="200" height="200" as="geometry" />
+        </mxCell>
+        <mxCell id="servicoDAO-methods" value="+ cadastrar(Servico): void&#xa;+ buscarPorId(int): Servico&#xa;+ listarPorAutonomo(int): List&lt;Servico&gt;&#xa;+ listarTodos(): List&lt;Servico&gt;&#xa;+ buscarPorCategoria(String): List&lt;Servico&gt;&#xa;+ atualizar(Servico): void&#xa;+ excluir(int): void" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;fontStyle=0" vertex="1" parent="servicoDAO">
+          <mxGeometry y="30" width="200" height="170" as="geometry" />
+        </mxCell>
+        
+        <!-- AgendamentoDAO -->
+        <mxCell id="agendamentoDAO" value="&lt;&lt;DAO&gt;&gt;&#xa;AgendamentoDAO" style="swimlane;fontStyle=1;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+          <mxGeometry x="980" y="400" width="200" height="220" as="geometry" />
+        </mxCell>
+        <mxCell id="agendamentoDAO-methods" value="+ cadastrar(Agendamento): void&#xa;+ buscarPorId(int): Agendamento&#xa;+ listarPorCliente(int): List&lt;Agendamento&gt;&#xa;+ listarPorAutonomo(int): List&lt;Agendamento&gt;&#xa;+ listarTodos(): List&lt;Agendamento&gt;&#xa;+ buscarHorariosDisponiveis(int, Date): List&lt;Time&gt;&#xa;+ atualizarStatus(int, String): void&#xa;+ cancelarPendentesExpirados(): int&#xa;+ excluir(int): void" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;fontStyle=0" vertex="1" parent="agendamentoDAO">
+          <mxGeometry y="30" width="200" height="190" as="geometry" />
+        </mxCell>
+        
+        <!-- AvaliacaoDAO -->
+        <mxCell id="avaliacaoDAO" value="&lt;&lt;DAO&gt;&gt;&#xa;AvaliacaoDAO" style="swimlane;fontStyle=1;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+          <mxGeometry x="1280" y="400" width="200" height="240" as="geometry" />
+        </mxCell>
+        <mxCell id="avaliacaoDAO-methods" value="+ salvar(Avaliacao): void&#xa;+ existeAvaliacao(int): boolean&#xa;+ buscarPorAgendamento(int): Avaliacao&#xa;+ listarPorServico(int): List&lt;Avaliacao&gt;&#xa;+ listarTodas(): List&lt;Avaliacao&gt;&#xa;+ calcularMediaAvaliacoes(int): double&#xa;+ calcularMediaGeral(): double&#xa;+ contarAvaliacoes(int): int&#xa;+ contarTotalAvaliacoes(): int" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;fontStyle=0" vertex="1" parent="avaliacaoDAO">
+          <mxGeometry y="30" width="200" height="210" as="geometry" />
+        </mxCell>
+        
+        <!-- ============================================ -->
+        <!-- CONTROLLER (Servlets) -->
+        <!-- ============================================ -->
+        
+        <!-- LoginServlet -->
+        <mxCell id="loginServlet" value="&lt;&lt;Controller&gt;&gt;&#xa;LoginServlet" style="swimlane;fontStyle=1;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1">
+          <mxGeometry x="80" y="700" width="200" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="loginServlet-methods" value="+ doPost(HttpServletRequest, HttpServletResponse): void" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;fontStyle=0" vertex="1" parent="loginServlet">
+          <mxGeometry y="30" width="200" height="70" as="geometry" />
+        </mxCell>
+        
+        <!-- CadastroUsuarioServlet -->
+        <mxCell id="cadastroServlet" value="&lt;&lt;Controller&gt;&gt;&#xa;CadastroUsuarioServlet" style="swimlane;fontStyle=1;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1">
+          <mxGeometry x="380" y="700" width="200" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="cadastroServlet-methods" value="+ doPost(HttpServletRequest, HttpServletResponse): void&#xa;- processarImagem(byte[], String, long): byte[]&#xa;- determinarFotoPadrao(String, String): String" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;fontStyle=0" vertex="1" parent="cadastroServlet">
+          <mxGeometry y="30" width="200" height="110" as="geometry" />
+        </mxCell>
+        
+        <!-- LogoutServlet -->
+        <mxCell id="logoutServlet" value="&lt;&lt;Controller&gt;&gt;&#xa;LogoutServlet" style="swimlane;fontStyle=1;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1">
+          <mxGeometry x="680" y="700" width="200" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="logoutServlet-methods" value="+ doGet(HttpServletRequest, HttpServletResponse): void" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;fontStyle=0" vertex="1" parent="logoutServlet">
+          <mxGeometry y="30" width="200" height="70" as="geometry" />
+        </mxCell>
+        
+        <!-- AgendamentoServlet -->
+        <mxCell id="agendamentoServlet" value="&lt;&lt;Controller&gt;&gt;&#xa;AgendamentoServlet" style="swimlane;fontStyle=1;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1">
+          <mxGeometry x="980" y="700" width="200" height="180" as="geometry" />
+        </mxCell>
+        <mxCell id="agendamentoServlet-methods" value="+ doGet(HttpServletRequest, HttpServletResponse): void&#xa;+ doPost(HttpServletRequest, HttpServletResponse): void&#xa;- listarAgendamentos(...): void&#xa;- prepararAvaliacao(...): void&#xa;- salvarAvaliacao(...): void" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;fontStyle=0" vertex="1" parent="agendamentoServlet">
+          <mxGeometry y="30" width="200" height="150" as="geometry" />
+        </mxCell>
+        
+        <!-- ServicoServlet -->
+        <mxCell id="servicoServlet" value="&lt;&lt;Controller&gt;&gt;&#xa;ServicoServlet" style="swimlane;fontStyle=1;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1">
+          <mxGeometry x="1280" y="700" width="200" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="servicoServlet-methods" value="+ doGet(HttpServletRequest, HttpServletResponse): void&#xa;+ doPost(HttpServletRequest, HttpServletResponse): void" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;fontStyle=0" vertex="1" parent="servicoServlet">
+          <mxGeometry y="30" width="200" height="110" as="geometry" />
+        </mxCell>
+        
+        <!-- AdminServlet -->
+        <mxCell id="adminServlet" value="&lt;&lt;Controller&gt;&gt;&#xa;AdminServlet" style="swimlane;fontStyle=1;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1">
+          <mxGeometry x="80" y="900" width="200" height="180" as="geometry" />
+        </mxCell>
+        <mxCell id="adminServlet-methods" value="+ doGet(HttpServletRequest, HttpServletResponse): void&#xa;+ doPost(HttpServletRequest, HttpServletResponse): void&#xa;- listarUsuarios(...): void&#xa;- listarServicos(...): void&#xa;- listarAgendamentos(...): void" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;fontStyle=0" vertex="1" parent="adminServlet">
+          <mxGeometry y="30" width="200" height="150" as="geometry" />
+        </mxCell>
+        
+        <!-- ============================================ -->
+        <!-- FILTER (Filtros) -->
+        <!-- ============================================ -->
+        
+        <!-- EncodingFilter -->
+        <mxCell id="encodingFilter" value="&lt;&lt;Filter&gt;&gt;&#xa;EncodingFilter" style="swimlane;fontStyle=1;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fillColor=#f5f5f5;strokeColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="380" y="900" width="200" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="encodingFilter-methods" value="+ doFilter(ServletRequest, ServletResponse, FilterChain): void" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;fontStyle=0" vertex="1" parent="encodingFilter">
+          <mxGeometry y="30" width="200" height="70" as="geometry" />
+        </mxCell>
+        
+        <!-- AuthFilter -->
+        <mxCell id="authFilter" value="&lt;&lt;Filter&gt;&gt;&#xa;AuthFilter" style="swimlane;fontStyle=1;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fillColor=#f5f5f5;strokeColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="680" y="900" width="200" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="authFilter-methods" value="+ doFilter(ServletRequest, ServletResponse, FilterChain): void&#xa;- isPublicPath(String): boolean" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;fontStyle=0" vertex="1" parent="authFilter">
+          <mxGeometry y="30" width="200" height="110" as="geometry" />
+        </mxCell>
+        
+        <!-- ============================================ -->
+        <!-- RELACIONAMENTOS (Associações) -->
+        <!-- ============================================ -->
+        
+        <!-- Usuario 1:N Servico -->
+        <mxCell id="rel-usuario-servico" value="" style="endArrow=open;endSize=8;html=1;rounded=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;strokeWidth=2;strokeColor=#6c8ebf;" edge="1" parent="1" source="usuario" target="servico">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="300" y="200" as="sourcePoint" />
+            <mxPoint x="350" y="150" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="290" y="200" />
+              <mxPoint x="290" y="200" />
+              <mxPoint x="370" y="200" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel-usuario-servico-label" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=12;fontStyle=1" vertex="1" connectable="0" parent="rel-usuario-servico">
+          <mxGeometry x="-0.2" y="1" relative="1" as="geometry">
+            <mxPoint x="20" y="-8" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel-usuario-servico-label2" value="N" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=12;fontStyle=1" vertex="1" connectable="0" parent="rel-usuario-servico">
+          <mxGeometry x="0.8" y="1" relative="1" as="geometry">
+            <mxPoint x="-20" y="-8" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        
+        <!-- Servico 1:N Agendamento -->
+        <mxCell id="rel-servico-agendamento" value="" style="endArrow=open;endSize=8;html=1;rounded=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;strokeWidth=2;strokeColor=#82b366;" edge="1" parent="1" source="servico" target="agendamento">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="600" y="200" as="sourcePoint" />
+            <mxPoint x="650" y="150" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="590" y="200" />
+              <mxPoint x="590" y="200" />
+              <mxPoint x="670" y="200" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel-servico-agendamento-label" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=12;fontStyle=1" vertex="1" connectable="0" parent="rel-servico-agendamento">
+          <mxGeometry x="-0.2" y="1" relative="1" as="geometry">
+            <mxPoint x="20" y="-8" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel-servico-agendamento-label2" value="N" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=12;fontStyle=1" vertex="1" connectable="0" parent="rel-servico-agendamento">
+          <mxGeometry x="0.8" y="1" relative="1" as="geometry">
+            <mxPoint x="-20" y="-8" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        
+        <!-- Usuario 1:N Agendamento (como cliente) -->
+        <mxCell id="rel-usuario-agendamento" value="" style="endArrow=open;endSize=8;html=1;rounded=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.25;entryY=0;entryDx=0;entryDy=0;strokeWidth=2;strokeColor=#6c8ebf;dashed=1;" edge="1" parent="1" source="usuario" target="agendamento">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="180" y="320" as="sourcePoint" />
+            <mxPoint x="730" y="80" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="180" y="360" />
+              <mxPoint x="730" y="360" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel-usuario-agendamento-label" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=12;fontStyle=1" vertex="1" connectable="0" parent="rel-usuario-agendamento">
+          <mxGeometry x="-0.2" y="1" relative="1" as="geometry">
+            <mxPoint x="20" y="-8" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel-usuario-agendamento-label2" value="N" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=12;fontStyle=1" vertex="1" connectable="0" parent="rel-usuario-agendamento">
+          <mxGeometry x="0.8" y="1" relative="1" as="geometry">
+            <mxPoint x="-20" y="-8" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        
+        <!-- Agendamento 1:1 Avaliacao -->
+        <mxCell id="rel-agendamento-avaliacao" value="" style="endArrow=open;endSize=8;html=1;rounded=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;strokeWidth=2;strokeColor=#d6b656;" edge="1" parent="1" source="agendamento" target="avaliacao">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="900" y="200" as="sourcePoint" />
+            <mxPoint x="950" y="150" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="890" y="200" />
+              <mxPoint x="890" y="200" />
+              <mxPoint x="970" y="200" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel-agendamento-avaliacao-label" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=12;fontStyle=1" vertex="1" connectable="0" parent="rel-agendamento-avaliacao">
+          <mxGeometry x="-0.2" y="1" relative="1" as="geometry">
+            <mxPoint x="20" y="-8" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel-agendamento-avaliacao-label2" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=12;fontStyle=1" vertex="1" connectable="0" parent="rel-agendamento-avaliacao">
+          <mxGeometry x="0.8" y="1" relative="1" as="geometry">
+            <mxPoint x="-20" y="-8" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        
+        <!-- Usuario 1:N Avaliacao (como cliente) -->
+        <mxCell id="rel-usuario-avaliacao" value="" style="endArrow=open;endSize=8;html=1;rounded=0;exitX=0.75;exitY=1;exitDx=0;exitDy=0;entryX=0.25;entryY=0;entryDx=0;entryDy=0;strokeWidth=2;strokeColor=#6c8ebf;dashed=1;" edge="1" parent="1" source="usuario" target="avaliacao">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="230" y="320" as="sourcePoint" />
+            <mxPoint x="1030" y="80" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="230" y="360" />
+              <mxPoint x="1030" y="360" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel-usuario-avaliacao-label" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=12;fontStyle=1" vertex="1" connectable="0" parent="rel-usuario-avaliacao">
+          <mxGeometry x="-0.2" y="1" relative="1" as="geometry">
+            <mxPoint x="20" y="-8" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel-usuario-avaliacao-label2" value="N" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=12;fontStyle=1" vertex="1" connectable="0" parent="rel-usuario-avaliacao">
+          <mxGeometry x="0.8" y="1" relative="1" as="geometry">
+            <mxPoint x="-20" y="-8" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        
+        <!-- Servico 1:N Avaliacao -->
+        <mxCell id="rel-servico-avaliacao" value="" style="endArrow=open;endSize=8;html=1;rounded=0;exitX=0.75;exitY=1;exitDx=0;exitDy=0;entryX=0.25;entryY=0;entryDx=0;entryDy=0;strokeWidth=2;strokeColor=#82b366;dashed=1;" edge="1" parent="1" source="servico" target="avaliacao">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="530" y="320" as="sourcePoint" />
+            <mxPoint x="1030" y="80" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="530" y="360" />
+              <mxPoint x="1030" y="360" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel-servico-avaliacao-label" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=12;fontStyle=1" vertex="1" connectable="0" parent="rel-servico-avaliacao">
+          <mxGeometry x="-0.2" y="1" relative="1" as="geometry">
+            <mxPoint x="20" y="-8" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel-servico-avaliacao-label2" value="N" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=12;fontStyle=1" vertex="1" connectable="0" parent="rel-servico-avaliacao">
+          <mxGeometry x="0.8" y="1" relative="1" as="geometry">
+            <mxPoint x="-20" y="-8" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        
+        <!-- ============================================ -->
+        <!-- DEPENDÊNCIAS (Controller usa DAO) -->
+        <!-- ============================================ -->
+        
+        <!-- LoginServlet -> UsuarioDAO -->
+        <mxCell id="dep-login-usuarioDAO" value="" style="endArrow=open;dashed=1;endSize=8;html=1;rounded=0;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;strokeWidth=1;strokeColor=#9673a6;" edge="1" parent="1" source="loginServlet" target="usuarioDAO">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="180" y="650" as="sourcePoint" />
+            <mxPoint x="480" y="580" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="180" y="680" />
+              <mxPoint x="480" y="680" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        
+        <!-- CadastroUsuarioServlet -> UsuarioDAO -->
+        <mxCell id="dep-cadastro-usuarioDAO" value="" style="endArrow=open;dashed=1;endSize=8;html=1;rounded=0;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;strokeWidth=1;strokeColor=#9673a6;" edge="1" parent="1" source="cadastroServlet" target="usuarioDAO">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="480" y="700" as="sourcePoint" />
+            <mxPoint x="480" y="580" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        
+        <!-- AgendamentoServlet -> AgendamentoDAO -->
+        <mxCell id="dep-agendamento-agendamentoDAO" value="" style="endArrow=open;dashed=1;endSize=8;html=1;rounded=0;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;strokeWidth=1;strokeColor=#9673a6;" edge="1" parent="1" source="agendamentoServlet" target="agendamentoDAO">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="1080" y="700" as="sourcePoint" />
+            <mxPoint x="1080" y="620" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        
+        <!-- AgendamentoServlet -> AvaliacaoDAO -->
+        <mxCell id="dep-agendamento-avaliacaoDAO" value="" style="endArrow=open;dashed=1;endSize=8;html=1;rounded=0;exitX=0.75;exitY=0;exitDx=0;exitDy=0;entryX=0.25;entryY=1;entryDx=0;entryDy=0;strokeWidth=1;strokeColor=#9673a6;" edge="1" parent="1" source="agendamentoServlet" target="avaliacaoDAO">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="1130" y="700" as="sourcePoint" />
+            <mxPoint x="1330" y="640" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="1130" y="680" />
+              <mxPoint x="1330" y="680" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        
+        <!-- AgendamentoServlet -> ServicoDAO -->
+        <mxCell id="dep-agendamento-servicoDAO" value="" style="endArrow=open;dashed=1;endSize=8;html=1;rounded=0;exitX=0.25;exitY=0;exitDx=0;exitDy=0;entryX=0.75;entryY=1;entryDx=0;entryDy=0;strokeWidth=1;strokeColor=#9673a6;" edge="1" parent="1" source="agendamentoServlet" target="servicoDAO">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="1030" y="700" as="sourcePoint" />
+            <mxPoint x="830" y="600" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="1030" y="680" />
+              <mxPoint x="830" y="680" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        
+        <!-- ServicoServlet -> ServicoDAO -->
+        <mxCell id="dep-servico-servicoDAO" value="" style="endArrow=open;dashed=1;endSize=8;html=1;rounded=0;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;strokeWidth=1;strokeColor=#9673a6;" edge="1" parent="1" source="servicoServlet" target="servicoDAO">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="1380" y="700" as="sourcePoint" />
+            <mxPoint x="780" y="600" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="1380" y="680" />
+              <mxPoint x="780" y="680" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        
+        <!-- AdminServlet -> UsuarioDAO -->
+        <mxCell id="dep-admin-usuarioDAO" value="" style="endArrow=open;dashed=1;endSize=8;html=1;rounded=0;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;strokeWidth=1;strokeColor=#9673a6;" edge="1" parent="1" source="adminServlet" target="usuarioDAO">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="180" y="900" as="sourcePoint" />
+            <mxPoint x="480" y="580" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="180" y="880" />
+              <mxPoint x="480" y="880" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        
+        <!-- AdminServlet -> ServicoDAO -->
+        <mxCell id="dep-admin-servicoDAO" value="" style="endArrow=open;dashed=1;endSize=8;html=1;rounded=0;exitX=0.75;exitY=0;exitDx=0;exitDy=0;entryX=0.25;entryY=1;entryDx=0;entryDy=0;strokeWidth=1;strokeColor=#9673a6;" edge="1" parent="1" source="adminServlet" target="servicoDAO">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="230" y="900" as="sourcePoint" />
+            <mxPoint x="730" y="600" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="230" y="880" />
+              <mxPoint x="730" y="880" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        
+        <!-- AdminServlet -> AgendamentoDAO -->
+        <mxCell id="dep-admin-agendamentoDAO" value="" style="endArrow=open;dashed=1;endSize=8;html=1;rounded=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;strokeWidth=1;strokeColor=#9673a6;" edge="1" parent="1" source="adminServlet" target="agendamentoDAO">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="280" y="990" as="sourcePoint" />
+            <mxPoint x="980" y="510" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="280" y="990" />
+              <mxPoint x="980" y="990" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        
+        <!-- AdminServlet -> AvaliacaoDAO -->
+        <mxCell id="dep-admin-avaliacaoDAO" value="" style="endArrow=open;dashed=1;endSize=8;html=1;rounded=0;exitX=1;exitY=0.25;exitDx=0;exitDy=0;entryX=0;entryY=0.75;entryDx=0;entryDy=0;strokeWidth=1;strokeColor=#9673a6;" edge="1" parent="1" source="adminServlet" target="avaliacaoDAO">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="280" y="945" as="sourcePoint" />
+            <mxPoint x="1280" y="580" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="280" y="945" />
+              <mxPoint x="1280" y="945" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        
+        <!-- Todos os DAOs -> Conexao -->
+        <mxCell id="dep-usuarioDAO-conexao" value="" style="endArrow=open;dashed=1;endSize=8;html=1;rounded=0;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;strokeWidth=1;strokeColor=#9673a6;" edge="1" parent="1" source="usuarioDAO" target="conexao">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="380" y="490" as="sourcePoint" />
+            <mxPoint x="280" y="450" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        
+        <mxCell id="dep-servicoDAO-conexao" value="" style="endArrow=open;dashed=1;endSize=8;html=1;rounded=0;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;strokeWidth=1;strokeColor=#9673a6;" edge="1" parent="1" source="servicoDAO" target="conexao">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="680" y="500" as="sourcePoint" />
+            <mxPoint x="280" y="450" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="480" y="500" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        
+        <mxCell id="dep-agendamentoDAO-conexao" value="" style="endArrow=open;dashed=1;endSize=8;html=1;rounded=0;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;strokeWidth=1;strokeColor=#9673a6;" edge="1" parent="1" source="agendamentoDAO" target="conexao">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="980" y="510" as="sourcePoint" />
+            <mxPoint x="280" y="450" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="480" y="510" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        
+        <mxCell id="dep-avaliacaoDAO-conexao" value="" style="endArrow=open;dashed=1;endSize=8;html=1;rounded=0;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;strokeWidth=1;strokeColor=#9673a6;" edge="1" parent="1" source="avaliacaoDAO" target="conexao">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="1280" y="520" as="sourcePoint" />
+            <mxPoint x="280" y="450" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="480" y="520" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        
+        <!-- ============================================ -->
+        <!-- LEGENDA -->
+        <!-- ============================================ -->
+        
+        <mxCell id="legenda" value="LEGENDA" style="swimlane;fontStyle=1;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fillColor=#ffffff;strokeColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="80" y="1100" width="400" height="200" as="geometry" />
+        </mxCell>
+        <mxCell id="legenda-content" value="🔵 Azul (Usuario): Entidade de usuário&#xa;🟢 Verde (Servico): Entidade de serviço&#xa;🟠 Laranja (Agendamento): Entidade de agendamento&#xa;🔴 Vermelho (Avaliacao): Entidade de avaliação&#xa;🟣 Roxo (DAO): Camada de acesso a dados&#xa;🟠 Laranja (Controller): Camada de controle (Servlets)&#xa;⚪ Cinza (Filter): Filtros de requisição&#xa;&#xa;Linhas sólidas: Relacionamentos entre entidades (1:N, 1:1)&#xa;Linhas tracejadas: Dependências (Controller usa DAO, DAO usa Conexao)" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;fontStyle=0" vertex="1" parent="legenda">
+          <mxGeometry y="30" width="400" height="170" as="geometry" />
+        </mxCell>
+        
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
+

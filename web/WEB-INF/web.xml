@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app version="3.1" xmlns="http://xmlns.jcp.org/xml/ns/javaee" 
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" 
+         xsi:schemaLocation="http://xmlns.jcp.org/xml/ns/javaee http://xmlns.jcp.org/xml/ns/javaee/web-app_3_1.xsd">
+    
+    <!-- Informações da Aplicação -->
+    <display-name>Sistema de Agendamento de Serviços Autônomos</display-name>
+    <description>
+        Sistema web para conectar clientes e profissionais autônomos através de agendamentos de serviços.
+    </description>
+    
+    <!-- Página Inicial -->
+    <welcome-file-list>
+        <welcome-file>login.jsp</welcome-file>
+    </welcome-file-list>
+    
+    <!-- Filtro de Encoding UTF-8 -->
+    <filter>
+        <filter-name>EncodingFilter</filter-name>
+        <filter-class>filter.EncodingFilter</filter-class>
+    </filter>
+    <filter-mapping>
+        <filter-name>EncodingFilter</filter-name>
+        <url-pattern>/*</url-pattern>
+    </filter-mapping>
+    
+    <!-- Filtro de Autenticação -->
+    <filter>
+        <filter-name>AuthFilter</filter-name>
+        <filter-class>filter.AuthFilter</filter-class>
+    </filter>
+    <filter-mapping>
+        <filter-name>AuthFilter</filter-name>
+        <url-pattern>/*</url-pattern>
+    </filter-mapping>
+    
+    <!-- Configuração de Sessão (30 minutos de timeout) -->
+    <session-config>
+        <session-timeout>30</session-timeout>
+    </session-config>
+    
+    <!-- Mapeamento de Servlets -->
+    <servlet>
+        <servlet-name>LoginServlet</servlet-name>
+        <servlet-class>controller.LoginServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>LoginServlet</servlet-name>
+        <url-pattern>/LoginServlet</url-pattern>
+    </servlet-mapping>
+    
+    <servlet>
+        <servlet-name>LogoutServlet</servlet-name>
+        <servlet-class>controller.LogoutServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>LogoutServlet</servlet-name>
+        <url-pattern>/LogoutServlet</url-pattern>
+    </servlet-mapping>
+    
+    <servlet>
+        <servlet-name>CadastroUsuarioServlet</servlet-name>
+        <servlet-class>controller.CadastroUsuarioServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>CadastroUsuarioServlet</servlet-name>
+        <url-pattern>/CadastroUsuarioServlet</url-pattern>
+    </servlet-mapping>
+    
+    <servlet>
+        <servlet-name>AgendamentoServlet</servlet-name>
+        <servlet-class>controller.AgendamentoServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>AgendamentoServlet</servlet-name>
+        <url-pattern>/AgendamentoServlet</url-pattern>
+    </servlet-mapping>
+    
+    <servlet>
+        <servlet-name>ServicoServlet</servlet-name>
+        <servlet-class>controller.ServicoServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>ServicoServlet</servlet-name>
+        <url-pattern>/autonomo/ServicoServlet</url-pattern>
+    </servlet-mapping>
+    <servlet-mapping>
+        <servlet-name>ServicoServlet</servlet-name>
+        <url-pattern>/ServicoClienteServlet</url-pattern>
+    </servlet-mapping>
+    
+    <servlet>
+        <servlet-name>AdminServlet</servlet-name>
+        <servlet-class>controller.AdminServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>AdminServlet</servlet-name>
+        <url-pattern>/AdminServlet</url-pattern>
+    </servlet-mapping>
+    
+</web-app>
